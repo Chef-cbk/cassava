@@ -15,13 +15,13 @@ import tempfile
 
 # --- SETUP ---
 scope = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
-creds = ServiceAccountCredentials.from_json_keyfile_name("sheet-430509-7be54b327849.json", scope)
+creds = ServiceAccountCredentials.from_json_keyfile_dict(dict(st.secrets["gcp_service_account"]), scope)
 client = gspread.authorize(creds)
 sheet = client.open("data").sheet1
 
 clients = OpenAI(
     base_url="https://models.github.ai/inference",
-    api_key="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",
+    api_key=st.secrets["GITHUB_TOKEN"],
 )
 model = "openai/gpt-4.1"
 
