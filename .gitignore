@@ -1,0 +1,3 @@
+# กุญแจลับ ห้าม commit
+.streamlit/secrets.toml
+sheet-*.json
